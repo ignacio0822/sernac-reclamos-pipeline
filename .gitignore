@@ -18,3 +18,4 @@ data/processed/*.csv
 # Sistema operativo
 .DS_Store
 Thumbs.db
+data/raw/*.csv
