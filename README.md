@@ -96,6 +96,35 @@ Ranking de motivos legales y categorías más frecuentes.
 Auditoría de completitud y calidad de datos (FILTER (WHERE ...)).
 
 
+---
+
+## Resultados y Hallazgos Clave (2011)
+
+Tras procesar e indexar los **300.497 registros** en PostgreSQL, las consultas analíticas (`sql/02_analisis_reclamos.sql`) revelan los siguientes patrones principales:
+
+### Top 5 Mercados con Mayor Volumen de Reclamos
+Tres sectores concentran más del **70 %** del total de reclamos registrados a nivel nacional:
+
+| Mercado | Total Reclamos | Participación (%) |
+| :--- | ---: | ---: |
+| **FINANCIEROS** | 100.482 | 33,44 % |
+| **TELECOMUNICACIONES** | 61.088 | 20,33 % |
+| **LOCALES COMERCIALES** | 50.920 | 16,95 % |
+| **SERVICIOS BÁSICOS** | 16.209 | 5,39 % |
+| **TRANSPORTE** | 15.250 | 5,07 % |
+
+### Distribución de Resultados de Gestión
+Casi la mitad de los casos individuales fueron acogidos favorablemente por el proveedor, mientras que un **28,6 %** terminó sin acogida o sin respuesta:
+
+| Resultado de Gestión | Total Reclamos | Participación (%) |
+| :--- | ---: | ---: |
+| **PROVEEDOR ACOGE** | 144.590 | 48,12 % |
+| **PROVEEDOR NO ACOGE** | 52.488 | 17,47 % |
+| **COLECTIVO** | 51.651 | 17,19 % |
+| **PROVEEDOR NO RESPONDE** | 33.431 | 11,13 % |
+| **DERIVADO** | 9.207 | 3,06 % |
+
+
 Autor
 Ignacio Arancibia
 
