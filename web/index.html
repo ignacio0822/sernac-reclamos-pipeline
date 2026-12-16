@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Reclamos SERNAC (2011)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #243044;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --success: #34d399;
+      --warn: #fb7185;
+      --grid: rgba(148, 163, 184, 0.12);
+      --tick: #cbd5e1;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --success: #059669;
+      --warn: #e11d48;
+      --grid: rgba(15, 23, 42, 0.08);
+      --tick: #334155;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1.25rem 3rem;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-theme:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: block;
+    }
+
+    .kpi-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.35rem;
+      display: block;
+    }
+
+    .kpi-value.success { color: var(--success); }
+    .kpi-value.warn { color: var(--warn); }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .summary-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-copy {
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--accent);
+    }
+
+    .summary-text {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .summary-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .summary-bullets li {
+      background: var(--surface-2);
+      padding: 0.65rem 0.85rem;
+      border-radius: 9px;
+    }
+
+    .summary-bullets strong {
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 1.35rem;
+    }
+
+    @media (max-width: 460px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .panel h2 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .note {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Portafolio · Data &amp; Analytics</span>
+        <h1>Análisis de Reclamos SERNAC — Chile (2011)</h1>
+        <p>Pipeline ETL en C# (.NET + Npgsql) · PostgreSQL 18.7 · Reporte visual</p>
+      </div>
+      <button type="button" class="btn-theme" id="themeToggle" aria-label="Cambiar tema">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Modo Claro</span>
+      </button>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <span class="kpi-label">Total Reclamos Analizados</span>
+        <strong class="kpi-value" id="kpiTotal">300.497</strong>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Mercado Líder</span>
+        <strong class="kpi-value" id="kpiLider">FINANCIEROS (33,44%)</strong>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Proveedor Acoge</span>
+        <strong class="kpi-value success" id="kpiAcoge">48,12%</strong>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Proveedor No Responde</span>
+        <strong class="kpi-value warn" id="kpiNoResponde">11,13%</strong>
+      </div>
+    </section>
+
+    <section class="summary-card" aria-label="Resumen ejecutivo del dashboard">
+      <div class="summary-header">
+        <h2>Resumen Ejecutivo</h2>
+        <button type="button" class="btn-copy" id="copySummary">Copiar resumen</button>
+      </div>
+      <p class="summary-text" id="resumenParrafo">Cargando resumen...</p>
+      <ul class="summary-bullets" id="resumenPuntos"></ul>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Top 5 Mercados por Volumen</h2>
+        <canvas id="chartMercados"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Distribución de Resultados</h2>
+        <canvas id="chartResultados"></canvas>
+      </div>
+    </section>
+
+    <p class="note" id="fuenteEstado">Cargando datos...</p>
+  </div>
+
+  <script>
+    const fallbackData = {
+      mercados: [
+        { mercado: "FINANCIEROS", totalReclamos: 100482, porcentajeTotal: 33.44 },
+        { mercado: "TELECOMUNICACIONES", totalReclamos: 61088, porcentajeTotal: 20.33 },
+        { mercado: "LOCALES COMERCIALES", totalReclamos: 50920, porcentajeTotal: 16.95 },
+        { mercado: "SERVICIOS BASICOS", totalReclamos: 16209, porcentajeTotal: 5.39 },
+        { mercado: "TRANSPORTE", totalReclamos: 15250, porcentajeTotal: 5.07 }
+      ],
+      resultados: [
+        { resultado: "PROVEEDOR ACOGE", totalReclamos: 144590, porcentajeTotal: 48.12 },
+        { resultado: "PROVEEDOR NO ACOGE", totalReclamos: 52488, porcentajeTotal: 17.47 },
+        { resultado: "COLECTIVO", totalReclamos: 51651, porcentajeTotal: 17.19 },
+        { resultado: "PROVEEDOR NO RESPONDE", totalReclamos: 33431, porcentajeTotal: 11.13 },
+        { resultado: "DERIVADO", totalReclamos: 9207, porcentajeTotal: 3.06 }
+      ]
+    };
+
+    const fmtNum = n => Number(n).toLocaleString("es-CL");
+    const fmtPct = p => Number(p).toFixed(2).replace(".", ",") + "%";
+
+    let chartMercados = null;
+    let chartResultados = null;
+    let currentData = fallbackData;
+
+    function getThemeColors() {
+      const styles = getComputedStyle(document.documentElement);
+      return {
+        isDark: document.documentElement.getAttribute("data-theme") === "dark",
+        accent: styles.getPropertyValue("--accent").trim(),
+        grid: styles.getPropertyValue("--grid").trim(),
+        tick: styles.getPropertyValue("--tick").trim(),
+        surface: styles.getPropertyValue("--surface").trim()
+      };
+    }
+
+    function construirResumen(data) {
+      const top5 = data.mercados.slice(0, 5);
+      const top3 = data.mercados.slice(0, 3);
+      const totalReclamos = data.resultados.reduce((acc, r) => acc + Number(r.totalReclamos || 0), 0) || 300497;
+      const pctTop3 = top3.reduce((acc, m) => acc + Number(m.porcentajeTotal || 0), 0);
+
+      const lider = top5[0];
+      const segundo = top5[1];
+      const acoge = data.resultados.find(r => r.resultado === "PROVEEDOR ACOGE");
+      const noAcoge = data.resultados.find(r => r.resultado === "PROVEEDOR NO ACOGE");
+      const noResponde = data.resultados.find(r => r.resultado === "PROVEEDOR NO RESPONDE");
+
+      const parrafo =
+        `Sobre un total de ${fmtNum(totalReclamos)} reclamos analizados en 2011, los tres principales mercados ` +
+        `(${top3.map(m => m.mercado).join(", ")}) concentran el ${fmtPct(pctTop3)} de los casos. ` +
+        `En cuanto a la gestión, ${fmtPct(acoge?.porcentajeTotal ?? 48.12)} fueron acogidos por el proveedor, ` +
+        `mientras que ${fmtPct(noResponde?.porcentajeTotal ?? 11.13)} no obtuvieron respuesta.`;
+
+      const puntos = [
+        `<strong>Concentración:</strong> ${lider.mercado} lidera con ${fmtNum(lider.totalReclamos)} casos (${fmtPct(lider.porcentajeTotal)}), seguido por ${segundo.mercado} (${fmtPct(segundo.porcentajeTotal)}).`,
+        `<strong>Resolución favorable:</strong> PROVEEDOR ACOGE suma ${fmtNum(acoge?.totalReclamos ?? 144590)} reclamos (${fmtPct(acoge?.porcentajeTotal ?? 48.12)}).`,
+        `<strong>Sin acogida o sin respuesta:</strong> PROVEEDOR NO ACOGE (${fmtPct(noAcoge?.porcentajeTotal ?? 17.47)}) y PROVEEDOR NO RESPONDE (${fmtPct(noResponde?.porcentajeTotal ?? 11.13)}) reúnen ${fmtNum((noAcoge?.totalReclamos ?? 52488) + (noResponde?.totalReclamos ?? 33431))} casos.`
+      ];
+
+      document.getElementById("kpiTotal").textContent = fmtNum(totalReclamos);
+      document.getElementById("kpiLider").textContent = `${lider.mercado} (${fmtPct(lider.porcentajeTotal)})`;
+      document.getElementById("kpiAcoge").textContent = fmtPct(acoge?.porcentajeTotal ?? 48.12);
+      document.getElementById("kpiNoResponde").textContent = fmtPct(noResponde?.porcentajeTotal ?? 11.13);
+
+      document.getElementById("resumenParrafo").textContent = parrafo;
+      document.getElementById("resumenPuntos").innerHTML = puntos.map(p => `<li>${p}</li>`).join("");
+
+      return `${parrafo}\n- ${puntos.map(p => p.replace(/<\/?strong>/g, "")).join("\n- ")}`;
+    }
+
+    function renderCharts(data) {
+      const c = getThemeColors();
+      const top5 = data.mercados.slice(0, 5);
+
+      if (chartMercados) chartMercados.destroy();
+      if (chartResultados) chartResultados.destroy();
+
+      chartMercados = new Chart(document.getElementById("chartMercados"), {
+        type: "bar",
+        data: {
+          labels: top5.map(m => m.mercado),
+          datasets: [{
+            label: "Total Reclamos",
+            data: top5.map(m => m.totalReclamos),
+            backgroundColor: c.accent,
+            borderRadius: 8,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: c.tick, font: { family: "Inter", size: 11 } }, grid: { display: false } },
+            y: { ticks: { color: c.tick, font: { family: "JetBrains Mono", size: 11 } }, grid: { color: c.grid } }
+          }
+        }
+      });
+
+      chartResultados = new Chart(document.getElementById("chartResultados"), {
+        type: "doughnut",
+        data: {
+          labels: data.resultados.map(r => r.resultado),
+          datasets: [{
+            data: data.resultados.map(r => r.totalReclamos),
+            backgroundColor: ["#10b981", "#f97316", "#8b5cf6", "#ef4444", "#0ea5e9"],
+            borderColor: c.surface,
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          cutout: "58%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: c.tick, font: { family: "Inter", size: 11 }, padding: 14 }
+            }
+          }
+        }
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isLight = theme === "light";
+      document.getElementById("themeIcon").textContent = isLight ? "🌙" : "☀️";
+      document.getElementById("themeLabel").textContent = isLight ? "Modo Oscuro" : "Modo Claro";
+      renderCharts(currentData);
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const actual = document.documentElement.getAttribute("data-theme");
+      applyTheme(actual === "dark" ? "light" : "dark");
+    });
+
+    let textoResumenPlano = "";
+    document.getElementById("copySummary").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(textoResumenPlano);
+        const btn = document.getElementById("copySummary");
+        const prev = btn.textContent;
+        btn.textContent = "¡Copiado!";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch {
+        // Ignorar si el navegador bloquea el portapapeles en contexto local
+      }
+    });
+
+    async function init() {
+      try {
+        const res = await fetch("../data/exports/dashboard_sernac_2011.json");
+        if (!res.ok) throw new Error("Sin archivo exportado");
+        currentData = await res.json();
+        document.getElementById("fuenteEstado").textContent = "Fuente: data/exports/dashboard_sernac_2011.json";
+      } catch {
+        currentData = fallbackData;
+        document.getElementById("fuenteEstado").textContent =
+          "Fuente: resumen verificado SERNAC 2011 (ejecuta dotnet run -- --export-only para actualizar el JSON).";
+      }
+      textoResumenPlano = construirResumen(currentData);
+      renderCharts(currentData);
+    }
+
+    init();
+  </script>
+</body>
+</html>
