@@ -41,11 +41,7 @@
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -56,10 +52,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -85,39 +78,29 @@
       margin-bottom: 0.5rem;
     }
 
-    header h1 {
-      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    header h1 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); font-weight: 700; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.92rem; margin-top: 0.2rem; }
 
-    header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 0.2rem;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-    .btn-theme {
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 0.95rem;
+      gap: 0.45rem;
+      padding: 0.52rem 0.9rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
-    .btn-theme:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
     .kpis {
       display: grid;
@@ -132,16 +115,9 @@
       border-radius: 14px;
       padding: 1.2rem 1.3rem;
       box-shadow: var(--shadow);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    .kpi-label {
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 500;
-      display: block;
-    }
-
+    .kpi-label { color: var(--muted); font-size: 0.82rem; font-weight: 500; display: block; }
     .kpi-value {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
@@ -151,58 +127,31 @@
       margin-top: 0.35rem;
       display: block;
     }
-
     .kpi-value.success { color: var(--success); }
     .kpi-value.warn { color: var(--warn); }
 
-    .summary-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
       border-radius: 14px;
       padding: 1.4rem 1.5rem;
       margin-bottom: 1.5rem;
       box-shadow: var(--shadow);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    .summary-header {
+    .summary-card { border-left: 4px solid var(--accent); }
+
+    .card-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .summary-header h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .btn-copy {
-      padding: 0.38rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s ease;
-    }
-
-    .btn-copy:hover {
-      border-color: var(--accent);
-    }
-
-    .summary-text {
-      color: var(--text);
-      font-size: 0.96rem;
       margin-bottom: 0.85rem;
     }
+
+    .card-header h2 { font-size: 1.05rem; font-weight: 700; }
+    .summary-text { font-size: 0.96rem; margin-bottom: 0.85rem; }
 
     .summary-bullets {
       list-style: none;
@@ -213,25 +162,17 @@
       color: var(--muted);
     }
 
-    .summary-bullets li {
-      background: var(--surface-2);
-      padding: 0.65rem 0.85rem;
-      border-radius: 9px;
-    }
-
-    .summary-bullets strong {
-      color: var(--text);
-    }
+    .summary-bullets li { background: var(--surface-2); padding: 0.65rem 0.85rem; border-radius: 9px; }
+    .summary-bullets strong { color: var(--text); }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
       gap: 1.35rem;
+      margin-bottom: 1.5rem;
     }
 
-    @media (max-width: 460px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 460px) { .grid { grid-template-columns: 1fr; } }
 
     .panel {
       background: var(--surface);
@@ -239,20 +180,39 @@
       border-radius: 14px;
       padding: 1.4rem;
       box-shadow: var(--shadow);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    .panel h2 {
-      font-size: 1.02rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
+    .panel h2 { font-size: 1.02rem; font-weight: 600; margin-bottom: 1rem; }
+
+    .search-input {
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      min-width: 220px;
     }
 
-    .note {
-      margin-top: 1.5rem;
-      color: var(--muted);
-      font-size: 0.83rem;
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; text-align: right; }
+    th.num { text-align: right; }
+
+    .quality-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
     }
+
+    .quality-item { background: var(--surface-2); border-radius: 10px; padding: 0.85rem 1rem; }
+    .quality-item span { font-size: 0.78rem; color: var(--muted); display: block; }
+    .quality-item strong { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; display: block; margin-top: 0.2rem; }
+
+    .note { margin-top: 1rem; color: var(--muted); font-size: 0.83rem; }
   </style>
 </head>
 <body>
@@ -263,10 +223,13 @@
         <h1>Análisis de Reclamos SERNAC — Chile (2011)</h1>
         <p>Pipeline ETL en C# (.NET + Npgsql) · PostgreSQL 18.7 · Reporte visual</p>
       </div>
-      <button type="button" class="btn-theme" id="themeToggle" aria-label="Cambiar tema">
-        <span id="themeIcon">☀️</span>
-        <span id="themeLabel">Modo Claro</span>
-      </button>
+      <div class="actions">
+        <button type="button" class="btn" id="exportCsvBtn">⬇️ Exportar CSV</button>
+        <button type="button" class="btn" id="themeToggle" aria-label="Cambiar tema">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Modo Claro</span>
+        </button>
+      </div>
     </header>
 
     <section class="kpis">
@@ -288,10 +251,10 @@
       </div>
     </section>
 
-    <section class="summary-card" aria-label="Resumen ejecutivo del dashboard">
-      <div class="summary-header">
+    <section class="card summary-card" aria-label="Resumen ejecutivo del dashboard">
+      <div class="card-header">
         <h2>Resumen Ejecutivo</h2>
-        <button type="button" class="btn-copy" id="copySummary">Copiar resumen</button>
+        <button type="button" class="btn" id="copySummary">Copiar resumen</button>
       </div>
       <p class="summary-text" id="resumenParrafo">Cargando resumen...</p>
       <ul class="summary-bullets" id="resumenPuntos"></ul>
@@ -308,17 +271,46 @@
       </div>
     </section>
 
+    <section class="card">
+      <div class="card-header">
+        <h2>Detalle de Mercados y Tasas de Gestión</h2>
+        <input type="search" id="filtroMercado" class="search-input" placeholder="Filtrar mercado..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mercado</th>
+              <th class="num">Total Reclamos</th>
+              <th class="num">% Total</th>
+              <th class="num">Tasa Acogida</th>
+              <th class="num">Tasa No Responde</th>
+            </tr>
+          </thead>
+          <tbody id="tablaMercadosBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Auditoría de Calidad de Datos</h2>
+      </div>
+      <div class="quality-grid" id="calidadGrid"></div>
+    </section>
+
     <p class="note" id="fuenteEstado">Cargando datos...</p>
   </div>
 
   <script>
     const fallbackData = {
+      calidad: { totalRegistros: 300497, sinCodigoRegion: 0, sinComuna: 0, sinMotivoLegal: 0 },
       mercados: [
-        { mercado: "FINANCIEROS", totalReclamos: 100482, porcentajeTotal: 33.44 },
-        { mercado: "TELECOMUNICACIONES", totalReclamos: 61088, porcentajeTotal: 20.33 },
-        { mercado: "LOCALES COMERCIALES", totalReclamos: 50920, porcentajeTotal: 16.95 },
-        { mercado: "SERVICIOS BASICOS", totalReclamos: 16209, porcentajeTotal: 5.39 },
-        { mercado: "TRANSPORTE", totalReclamos: 15250, porcentajeTotal: 5.07 }
+        { mercado: "FINANCIEROS", totalReclamos: 100482, porcentajeTotal: 33.44, tasaAcogidaPct: 49.10, tasaNoRespondePct: 9.80 },
+        { mercado: "TELECOMUNICACIONES", totalReclamos: 61088, porcentajeTotal: 20.33, tasaAcogidaPct: 45.20, tasaNoRespondePct: 12.40 },
+        { mercado: "LOCALES COMERCIALES", totalReclamos: 50920, porcentajeTotal: 16.95, tasaAcogidaPct: 52.30, tasaNoRespondePct: 10.15 },
+        { mercado: "SERVICIOS BASICOS", totalReclamos: 16209, porcentajeTotal: 5.39, tasaAcogidaPct: 44.00, tasaNoRespondePct: 11.90 },
+        { mercado: "TRANSPORTE", totalReclamos: 15250, porcentajeTotal: 5.07, tasaAcogidaPct: 41.75, tasaNoRespondePct: 14.20 }
       ],
       resultados: [
         { resultado: "PROVEEDOR ACOGE", totalReclamos: 144590, porcentajeTotal: 48.12 },
@@ -335,11 +327,11 @@
     let chartMercados = null;
     let chartResultados = null;
     let currentData = fallbackData;
+    let textoResumenPlano = "";
 
     function getThemeColors() {
       const styles = getComputedStyle(document.documentElement);
       return {
-        isDark: document.documentElement.getAttribute("data-theme") === "dark",
         accent: styles.getPropertyValue("--accent").trim(),
         grid: styles.getPropertyValue("--grid").trim(),
         tick: styles.getPropertyValue("--tick").trim(),
@@ -350,7 +342,7 @@
     function construirResumen(data) {
       const top5 = data.mercados.slice(0, 5);
       const top3 = data.mercados.slice(0, 3);
-      const totalReclamos = data.resultados.reduce((acc, r) => acc + Number(r.totalReclamos || 0), 0) || 300497;
+      const totalReclamos = data.calidad?.totalRegistros || data.resultados.reduce((acc, r) => acc + Number(r.totalReclamos || 0), 0) || 300497;
       const pctTop3 = top3.reduce((acc, m) => acc + Number(m.porcentajeTotal || 0), 0);
 
       const lider = top5[0];
@@ -380,6 +372,34 @@
       document.getElementById("resumenPuntos").innerHTML = puntos.map(p => `<li>${p}</li>`).join("");
 
       return `${parrafo}\n- ${puntos.map(p => p.replace(/<\/?strong>/g, "")).join("\n- ")}`;
+    }
+
+    function renderTablaMercados(filtro = "") {
+      const q = filtro.trim().toLowerCase();
+      const filas = (currentData.mercados || []).filter(m => !q || m.mercado.toLowerCase().includes(q));
+      const tbody = document.getElementById("tablaMercadosBody");
+      tbody.innerHTML = filas.map(m => `
+        <tr>
+          <td><strong>${m.mercado}</strong></td>
+          <td class="num">${fmtNum(m.totalReclamos)}</td>
+          <td class="num">${fmtPct(m.porcentajeTotal)}</td>
+          <td class="num">${m.tasaAcogidaPct != null ? fmtPct(m.tasaAcogidaPct) : "—"}</td>
+          <td class="num">${m.tasaNoRespondePct != null ? fmtPct(m.tasaNoRespondePct) : "—"}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">Sin coincidencias para "${filtro}".</td></tr>`;
+    }
+
+    function renderCalidad(calidad) {
+      const c = calidad || fallbackData.calidad;
+      const items = [
+        { label: "Total Filas Auditadas", val: fmtNum(c.totalRegistros) },
+        { label: "Sin Código de Región (NULL)", val: fmtNum(c.sinCodigoRegion) },
+        { label: "Comuna NO INFORMADO", val: fmtNum(c.sinComuna) },
+        { label: "Motivo Legal NO INFORMADO", val: fmtNum(c.sinMotivoLegal) }
+      ];
+      document.getElementById("calidadGrid").innerHTML = items.map(i => `
+        <div class="quality-item"><span>${i.label}</span><strong>${i.val}</strong></div>
+      `).join("");
     }
 
     function renderCharts(data) {
@@ -426,10 +446,7 @@
           responsive: true,
           cutout: "58%",
           plugins: {
-            legend: {
-              position: "bottom",
-              labels: { color: c.tick, font: { family: "Inter", size: 11 }, padding: 14 }
-            }
+            legend: { position: "bottom", labels: { color: c.tick, font: { family: "Inter", size: 11 }, padding: 14 } }
           }
         }
       });
@@ -448,7 +465,32 @@
       applyTheme(actual === "dark" ? "light" : "dark");
     });
 
-    let textoResumenPlano = "";
+    document.getElementById("filtroMercado").addEventListener("input", e => {
+      renderTablaMercados(e.target.value);
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const filas = currentData.mercados || [];
+      const encabezados = ["Mercado", "TotalReclamos", "PorcentajeTotal", "TasaAcogidaPct", "TasaNoRespondePct"];
+      const lineas = [
+        encabezados.join(","),
+        ...filas.map(m => [
+          `"${String(m.mercado).replace(/"/g, '""')}"`,
+          m.totalReclamos ?? "",
+          m.porcentajeTotal ?? "",
+          m.tasaAcogidaPct ?? "",
+          m.tasaNoRespondePct ?? ""
+        ].join(","))
+      ];
+      const blob = new Blob([lineas.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resumen_mercados_sernac_2011.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
     document.getElementById("copySummary").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(textoResumenPlano);
@@ -456,9 +498,7 @@
         const prev = btn.textContent;
         btn.textContent = "¡Copiado!";
         setTimeout(() => { btn.textContent = prev; }, 1600);
-      } catch {
-        // Ignorar si el navegador bloquea el portapapeles en contexto local
-      }
+      } catch {}
     });
 
     async function init() {
@@ -473,6 +513,8 @@
           "Fuente: resumen verificado SERNAC 2011 (ejecuta dotnet run -- --export-only para actualizar el JSON).";
       }
       textoResumenPlano = construirResumen(currentData);
+      renderTablaMercados();
+      renderCalidad(currentData.calidad);
       renderCharts(currentData);
     }
 
