@@ -57,15 +57,15 @@ try
                 var registro = new ReclamoSernac
                 {
                     AnioRegistro = 2011,
-                    ComunaConsumidor = LimpiarTexto(csv.GetField("COMUNA_CONSUMIDOR")),
-                    RegionConsumidor = ParsearEntero(csv.GetField("REGION_CONSUMIDOR")),
-                    NombreRegionConsumidor = LimpiarTexto(csv.GetField("NOMBRE_REGION_CONSUMIDOR")),
-                    NombreMercado = LimpiarTexto(csv.GetField("NOMBRE_MERCADO")),
-                    NombreCategoriaMercado = LimpiarTexto(csv.GetField("NOMBRE_CATEGORIA_MERCADO")),
-                    TipoProducto = LimpiarTexto(csv.GetField("TIPO_PROD")),
-                    MotivoLegal = LimpiarTexto(csv.GetField("MOTIVO_LEGAL")),
-                    CategoriaMotivoLegal = LimpiarTexto(csv.GetField("CATEGORIA_ML")),
-                    Resultado = LimpiarTexto(csv.GetField("RESULTADO"))
+                    ComunaConsumidor = DataCleaner.LimpiarTexto(csv.GetField("COMUNA_CONSUMIDOR")),
+                    RegionConsumidor = DataCleaner.ParsearEntero(csv.GetField("REGION_CONSUMIDOR")),
+                    NombreRegionConsumidor = DataCleaner.LimpiarTexto(csv.GetField("NOMBRE_REGION_CONSUMIDOR")),
+                    NombreMercado = DataCleaner.LimpiarTexto(csv.GetField("NOMBRE_MERCADO")),
+                    NombreCategoriaMercado = DataCleaner.LimpiarTexto(csv.GetField("NOMBRE_CATEGORIA_MERCADO")),
+                    TipoProducto = DataCleaner.LimpiarTexto(csv.GetField("TIPO_PROD")),
+                    MotivoLegal = DataCleaner.LimpiarTexto(csv.GetField("MOTIVO_LEGAL")),
+                    CategoriaMotivoLegal = DataCleaner.LimpiarTexto(csv.GetField("CATEGORIA_ML")),
+                    Resultado = DataCleaner.LimpiarTexto(csv.GetField("RESULTADO"))
                 };
 
                 registrosLimpios.Add(registro);
@@ -138,23 +138,6 @@ try
 catch (Exception ex)
 {
     Console.WriteLine($"[ERROR CRÍTICO] {ex.Message}");
-}
-
-// Funciones auxiliares de limpieza
-static string LimpiarTexto(string? valor)
-{
-    if (string.IsNullOrWhiteSpace(valor))
-        return "NO INFORMADO";
-
-    return valor.Trim().ToUpperInvariant();
-}
-
-static int? ParsearEntero(string? valor)
-{
-    if (int.TryParse(valor?.Trim(), out int numero))
-        return numero;
-
-    return null;
 }
 
 // Modelo de datos

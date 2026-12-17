@@ -50,10 +50,31 @@ public static class ReportExporter
             }
         }
 
+        object calidad;
+        await using (var cmd = new NpgsqlCommand(@"
+            SELECT
+                COUNT(*) AS total_registros,
+                COUNT(*) FILTER (WHERE region_consumidor IS NULL) AS sin_codigo_region,
+                COUNT(*) FILTER (WHERE comuna_consumidor = 'NO INFORMADO') AS sin_comuna,
+                COUNT(*) FILTER (WHERE motivo_legal = 'NO INFORMADO') AS sin_motivo_legal
+            FROM reclamos_sernac;", conn))
+        await using (var reader = await cmd.ExecuteReaderAsync())
+        {
+            await reader.ReadAsync();
+            calidad = new
+            {
+                totalRegistros = reader.GetInt64(0),
+                sinCodigoRegion = reader.GetInt64(1),
+                sinComuna = reader.GetInt64(2),
+                sinMotivoLegal = reader.GetInt64(3)
+            };
+        }
+
         var payload = new
         {
             dataset = "Base de Reclamos 2011 - SERNAC Chile",
             generadoEnUtc = DateTime.UtcNow,
+            calidad,
             mercados,
             resultados
         };
